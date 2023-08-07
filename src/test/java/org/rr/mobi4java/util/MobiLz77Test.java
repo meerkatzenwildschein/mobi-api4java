@@ -1,12 +1,15 @@
 package org.rr.mobi4java.util;
 
 
+import static org.hamcrest.CoreMatchers.is;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertThat;
 
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 
+import org.hamcrest.CoreMatchers;
 import org.junit.Test;
 
 public class MobiLz77Test {
@@ -17,9 +20,10 @@ public class MobiLz77Test {
 	@Test
 	public void testEncodeDecode() throws UnsupportedEncodingException {
 		String example = URLDecoder.decode(EXAMPLE_STRING, "UTF-8");
-		byte[] encoded = MobiLz77.lz77Encode(example.getBytes());
+		byte[] encoded = MobiLz77.lz77Encode(example.getBytes(StandardCharsets.UTF_8));
 
 		String reEncoded = MobiLz77.lz77DecodeToString(encoded, StandardCharsets.UTF_8.toString());
-		assertEquals(example, reEncoded);
+
+		assertThat(example, is(reEncoded));
 	}
 }
