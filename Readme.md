@@ -10,29 +10,6 @@ Missing features.
   * The books index is read but can not be accessed or changed.
   * After changing the books text it is stored uncompressed. 
 
-## Get mobi-api4java
-### Download
-Download the latest jar from the [github maven repository](https://github.com/meerkatzenwildschein/mobi-api4java/tree/mvn-repo/org/rr/mobi-api4java/0.0.2-SNAPSHOT). 
-
-### Maven
-Add the following to your pom to make mobi-api4java available in your project. Please take a look to the branch `mvn-repro` for the latest version.
-```xml
-	<repository>
-		<id>mobi-api4java-mvn-repo</id>
-		<url>https://raw.github.com/meerkatzenwildschein/mobi-api4java/mvn-repo/</url>
-		<snapshots>
-			<enabled>true</enabled>
-			<updatePolicy>always</updatePolicy>
-		</snapshots>
-	</repository>
-	
-	<dependency>
-		<groupId>org.rr</groupId>
-		<artifactId>mobi-api4java</artifactId>
-		<version>0.0.1-SNAPSHOT</version>
-	</dependency>
-```
-
 
 ## Getting started
 ### Reading and writing mobi files
